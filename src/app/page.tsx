@@ -1,8 +1,10 @@
 import Image from "next/image";
 const aboutMe = {
-	"Name": "Atchariya",
-	"Age": "38",
-	"Nickname": "A"
+  Name: "Atchariya Tongyoo",
+  Focus: "Backend Development",
+  Learning: "System Design & Scalable APIs",
+  Location: "Thailand",
+  CurrentStack: "React + Express + Prisma",
 }
 const skillDatabase = [
 	"React",
@@ -15,15 +17,17 @@ export default function Home() {
 	return (
     	<div className="min-h-screen px-[10%] py-[5%] space-y-5 relative overflow-hidden">
 			<div className="
-				border-10
-				border-white/10 
-				rounded-2xl 
-				p-10 
+				relative
+				overflow-hidden
+				border border-white/10
+				bg-[rgba(255,255,255,0.03)]
+				rounded-2xl
+				p-10
 				flex
-				justify-between 
+				justify-between
 				items-center
 				">
-				<div className="space-y-5">
+				<div className="max-w-xl space-y-5 bg-emerald-400/10 p-10 rounded-2xl shadow-2xl shadow-black/40">
 					<div className="text-5xl font-bold">AprilTwenty</div>
 					<div className="text-zinc-400 text-lg">Backend-Focused Full-Stack Developer</div>
 					<div className="max-w-lg text-zinc-500">Building modern web applications with React, Express, Prisma, and PostgreSQL.</div>
@@ -32,21 +36,81 @@ export default function Home() {
 							React
 						</span>
 						<span className="border border-white/10 px-3  py-1 rounded-full">
+							Next.js
+						</span>
+						<span className="bg-emerald-500/10 border border-emerald-500/20 px-3  py-1 rounded-full">
 							Express
 						</span>
 						<span className="border border-white/10 px-3  py-1 rounded-full">
 							Prisma
 						</span>
+						<span className="border border-white/10 px-3  py-1 rounded-full">
+							PostgreSQL
+						</span>
+
 					</div>
 				</div>
-				<div>
+				<div className="relative w-[420px] h-[320px]">
+
+					{/* Main Image */}
 					<Image
-						src="/textvert-homepage.png"
-						alt="hero-image"
-						width={300}
-						height={300}
-						className="rounded-2xl"
+						src="/main-hero.png"
+						alt="main-project"
+						width={320}
+						height={320}
+						className="
+							absolute
+							top-10
+							right-0
+							rounded-2xl
+							shadow-2xl
+							shadow-black/50
+							rotate-2
+							border border-white/10
+							z-20
+						"
 					/>
+
+					{/* Code Screenshot */}
+					<Image
+						src="/hero1.png"
+						alt="code-screen"
+						width={220}
+						height={220}
+						className="
+							absolute
+							bottom-0
+							left-0
+							rounded-xl
+							shadow-xl
+							shadow-black/40
+							-rotate-6
+							border border-white/10
+							opacity-90
+							z-10
+						"
+					/>
+
+					{/* Small Floating UI */}
+					<Image
+						src="/hero2.png"
+						alt="detail-ui"
+						width={140}
+						height={140}
+						className="
+							absolute
+							top-0
+							left-20
+							rounded-xl
+							shadow-lg
+							shadow-black/30
+							rotate-6
+							border border-white/10
+							opacity-80
+							z-30
+						"
+					/>
+
 				</div>
 				<div className="
 					absolute
