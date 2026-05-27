@@ -6,16 +6,27 @@ const aboutMe = {
   Location: "Thailand",
   CurrentStack: "React + Express + Prisma",
 }
-const skillDatabase = [
-	"React",
-	"Exress",
-	"Prisma",
-	"PostgreSQL"
-]
+const techStack = {
+  Frontend: ["React", "Next.js", "TailwindCSS"],
+  Backend: ["Node.js", "Express", "REST APIs", "JWT"],
+  Database: ["PostgreSQL", "Prisma"],
+  Tools: ["Git", "GitHub", "Vercel"]
+};
 
 export default function Home() {
 	return (
     	<div className="min-h-screen px-[10%] py-[5%] space-y-5 relative overflow-hidden">
+			<div className="
+				absolute
+				top-0
+				right-0
+				w-80
+				h-80
+				bg-white/60
+				blur-3xl
+				rounded-full
+				z-0
+			"/>
 			<div className="
 				relative
 				overflow-hidden
@@ -28,8 +39,8 @@ export default function Home() {
 				items-center
 				">
 				<div className="max-w-xl space-y-5 bg-emerald-400/10 p-10 rounded-2xl shadow-2xl shadow-black/40">
-					<div className="text-5xl font-bold">AprilTwenty</div>
-					<div className="text-zinc-400 text-lg">Backend-Focused Full-Stack Developer</div>
+					<div className="text-5xl font-bold"><span className="text-emerald-400">April</span>Twenty</div>
+					<div className="text-zinc-400 text-lg">Backend-Focused <span className="text-emerald-400">Full-Stack Developer</span></div>
 					<div className="max-w-lg text-zinc-500">Building modern web applications with React, Express, Prisma, and PostgreSQL.</div>
 					<div className="flex gap-3 flex-wrap">
 						<span className="border border-white/10 px-3  py-1 rounded-full">
@@ -50,7 +61,7 @@ export default function Home() {
 
 					</div>
 				</div>
-				<div className="relative w-[420px] h-[320px]">
+				<div className="relative w-96 h-80">
 
 					{/* Main Image */}
 					<Image
@@ -79,7 +90,7 @@ export default function Home() {
 						height={220}
 						className="
 							absolute
-							bottom-0
+							bottom-2
 							left-0
 							rounded-xl
 							shadow-xl
@@ -99,8 +110,8 @@ export default function Home() {
 						height={140}
 						className="
 							absolute
-							top-0
-							left-20
+							top-4
+							left-12
 							rounded-xl
 							shadow-lg
 							shadow-black/30
@@ -112,43 +123,56 @@ export default function Home() {
 					/>
 
 				</div>
-				<div className="
-					absolute
-					top-0
-					right-0
-					w-72
-					h-72
-					bg-emerald-500/20
-					blur-3xl
-					rounded-full
-				"/>
-				
 			</div>
-			<div className="w-2xl border-10 border-white/10 rounded-2xl p-10 flex gap-10">
-				<div className="flex flex-1 flex-col gap-3 border-4 border-amber-700 rounded-2xl items-center">
+			<div className="w-auto border-5 border-white/10 rounded-2xl p-10 flex gap-10">
+				<div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
 					{
 						Object.entries(aboutMe).map(([key, value]) => (
-							<div
-								key={key}
-								className="w-[80%] flex justify-between gap-5 p-5 ju"
-							>
-								<span>{key}</span>
-								<span>{value}</span>
+							<div className="border-4 border-white/5 rounded-xl p-5 bg-white/10 backdrop-blur-sm hover:border-emerald-500/20 transition min-h-32">
+								<div className="text-zinc-500 text-sm">
+									{key}
+								</div>
+
+								<div className="text-lg">
+									{value}	
+								</div>
 							</div>
 						))
 					}
 				</div>
-				<div className="border-2 border-b-white rounded-2xl flex flex-col gap-1">
-					{
-						skillDatabase.map((skill) => (
-							<span
-								key={skill}
-								className="p-3"
-							>
-								{skill}
-							</span>
-						))
-					}
+				<div className="flex-1 border border-white/10 rounded-2xl p-6 bg-white/10">
+					<div className="mb-6">
+						<div className="text-2xl font-semibold">
+							Tech Stack
+						</div>
+						<div className="text-sm text-zinc-500">
+							Technologies I currently use for building web applications
+						</div>
+					</div>
+					<div className="space-y-6">
+						{
+							Object.entries(techStack).map(([category, skills]) => (
+								<div key={category}>			
+									<div className="text-sm text-emerald-400 font-medium mb-3">
+										{category}
+									</div>
+									<div className="flex flex-wrap gap-3">
+										{
+											skills.map((skill) => (
+												<div
+													key={skill}
+													className="px-4 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-emerald-500/10 hover:border-emerald-500/20 transition "
+												>
+													{skill}
+												</div>
+											))
+										}
+									</div>
+
+								</div>
+							))
+						}
+					</div>
 				</div>
 			</div>
 			<div className="project">
