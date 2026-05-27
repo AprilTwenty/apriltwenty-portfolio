@@ -12,6 +12,25 @@ const techStack = {
   Database: ["PostgreSQL", "Prisma"],
   Tools: ["Git", "GitHub", "Vercel"]
 };
+const projects = [
+	{
+		title: "TextVert",
+		description:
+			"Full-stack web application for managing books, reviews, and categories with authentication system.",
+		image: "/main-hero.png",
+		tech: [
+			"Next.js",
+			"React",
+			"Express",
+			"Prisma",
+			"PostgreSQL",
+			"JWT"
+		],
+		github: "https://github.com/AprilTwenty/apriltwenty-portfolio",
+		live: "https://book-collection-front-end.vercel.app/",
+		featured: true,
+	},
+];
 
 export default function Home() {
 	return (
@@ -175,8 +194,124 @@ export default function Home() {
 					</div>
 				</div>
 			</div>
-			<div className="project">
-				text-vert
+			<div className="space-y-6">
+				<div>
+					<h2 className="text-3xl font-bold">
+						Projects
+					</h2>
+
+					<p className="text-zinc-500 mt-2">
+						Some projects I built while learning full-stack development.
+					</p>
+				</div>
+
+				<div className="grid md:grid-cols-2 gap-6">
+					{projects.map((project) => (
+						<div
+							key={project.title}
+							className="
+								group
+								overflow-hidden
+								rounded-2xl
+								border
+								border-white/10
+								bg-white/5
+								hover:border-emerald-500/20
+								transition
+							"
+						>
+
+							{/* image */}
+							<div className="overflow-hidden">
+								<Image
+									src={project.image}
+									alt={project.title}
+									width={800}
+									height={400}
+									className="
+										w-full
+										h-56
+										object-cover
+										group-hover:scale-105
+										transition
+										duration-500
+									"
+								/>
+							</div>
+
+							{/* content */}
+							<div className="p-6 space-y-4">
+
+								<div>
+									<h3 className="text-2xl font-semibold">
+										{project.title}
+									</h3>
+
+									<p className="text-zinc-500 mt-2">
+										{project.description}
+									</p>
+								</div>
+
+								{/* tech stack */}
+								<div className="flex flex-wrap gap-2">
+									{project.tech.map((tech) => (
+										<span
+											key={tech}
+											className="
+												px-3
+												py-1
+												rounded-lg
+												bg-white/5
+												border
+												border-white/10
+												text-sm
+											"
+										>
+											{tech}
+										</span>
+									))}
+								</div>
+
+								{/* links */}
+								<div className="flex gap-3 pt-2">
+
+									<a
+										href={project.github}
+										target="_blank"
+										className="
+											px-4
+											py-2
+											rounded-xl
+											bg-white/10
+											hover:bg-white/20
+											transition
+										"
+									>
+										GitHub
+									</a>
+
+									<a
+										href={project.live}
+										target="_blank"
+										className="
+											px-4
+											py-2
+											rounded-xl
+											bg-emerald-500/10
+											border
+											border-emerald-500/20
+											hover:bg-emerald-500/20
+											transition
+										"
+									>
+										Live Demo
+									</a>
+
+								</div>
+							</div>
+						</div>
+					))}
+				</div>
 			</div>
 			<div className="contact">
 				email: atchariya.nna@gmail.com
