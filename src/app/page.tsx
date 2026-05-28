@@ -1,4 +1,5 @@
 import Image from "next/image";
+const imageSrc = "/main-hero.png";// from db
 const aboutMe = {
   Name: "Atchariya Tongyoo",
   Focus: "Backend Development",
@@ -17,7 +18,7 @@ const projects = [
 		title: "TextVert",
 		description:
 			"Full-stack web application for managing books, reviews, and categories with authentication system.",
-		image: "/main-hero.png",
+		image: imageSrc,
 		tech: [
 			"Next.js",
 			"React",
@@ -26,7 +27,7 @@ const projects = [
 			"PostgreSQL",
 			"JWT"
 		],
-		github: "https://github.com/AprilTwenty/apriltwenty-portfolio",
+		github: "https://github.com/AprilTwenty/book-collection.git",
 		live: "https://book-collection-front-end.vercel.app/",
 		featured: true,
 	},
@@ -34,14 +35,15 @@ const projects = [
 
 export default function Home() {
 	return (
-    	<div className="min-h-screen px-[10%] py-[5%] space-y-5 relative overflow-hidden">
+    	<div className="min-h-screen px-5 md:px-[10%] py-[5%] space-y-5 relative overflow-hidden">
 			<div className="
+				hidden md:block
 				absolute
-				top-0
-				right-0
-				w-80
-				h-80
-				bg-white/60
+				top-[-100px]
+				right-[-100px]
+				w-72
+				h-72
+				bg-emerald-500/10
 				blur-3xl
 				rounded-full
 				z-0
@@ -54,11 +56,12 @@ export default function Home() {
 				rounded-2xl
 				p-10
 				flex
-				justify-between
-				items-center
+				flex-col 
+				lg:flex-row 
+				gap-10
 				">
 				<div className="max-w-xl space-y-5 bg-emerald-400/10 p-10 rounded-2xl shadow-2xl shadow-black/40">
-					<div className="text-5xl font-bold"><span className="text-emerald-400">April</span>Twenty</div>
+					<div className="text-4xl md:text-5xl font-bold"><span className="text-emerald-400">April</span>Twenty</div>
 					<div className="text-zinc-400 text-lg">Backend-Focused <span className="text-emerald-400">Full-Stack Developer</span></div>
 					<div className="max-w-lg text-zinc-500">Building modern web applications with React, Express, Prisma, and PostgreSQL.</div>
 					<div className="flex gap-3 flex-wrap">
@@ -80,7 +83,7 @@ export default function Home() {
 
 					</div>
 				</div>
-				<div className="relative w-96 h-80">
+				<div className="relative w-full max-w-md h-80">
 
 					{/* Main Image */}
 					<Image
@@ -143,11 +146,11 @@ export default function Home() {
 
 				</div>
 			</div>
-			<div className="w-auto border-5 border-white/10 rounded-2xl p-10 flex gap-10">
+			<div className="w-auto border-5 border-white/10 rounded-2xl p-10 flex flex-col lg:flex-row gap-10">
 				<div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
 					{
 						Object.entries(aboutMe).map(([key, value]) => (
-							<div className="border-4 border-white/5 rounded-xl p-5 bg-white/10 backdrop-blur-sm hover:border-emerald-500/20 transition min-h-32">
+							<div key={key} className="border-4 border-white/5 rounded-xl p-5 bg-white/10 backdrop-blur-sm hover:border-emerald-500/20 transition min-h-32">
 								<div className="text-zinc-500 text-sm">
 									{key}
 								</div>
@@ -313,8 +316,62 @@ export default function Home() {
 					))}
 				</div>
 			</div>
-			<div className="contact">
-				email: atchariya.nna@gmail.com
+			<div className="
+				border border-white/10
+				bg-white/5
+				rounded-2xl
+				p-10
+				space-y-6
+			">
+				<div>
+					<h2 className="text-3xl font-bold">
+						Contact
+					</h2>
+
+					<p className="text-zinc-500 mt-2">
+						Feel free to reach out for collaboration or opportunities.
+					</p>
+				</div>
+
+				<div className="flex flex-wrap gap-4">
+
+					<a
+						href="mailto:atchariya.nna@gmail.com"
+						className="
+							px-5
+							py-3
+							rounded-xl
+							bg-emerald-500/10
+							border
+							border-emerald-500/20
+							hover:bg-emerald-500/20
+							transition
+						"
+					>
+						Email Me
+					</a>
+
+					<a
+						href="https://github.com/AprilTwenty"
+						target="_blank"
+						className="
+							px-5
+							py-3
+							rounded-xl
+							bg-white/10
+							border
+							border-white/10
+							hover:bg-white/20
+							transition
+						"
+					>
+						GitHub
+					</a>
+
+				</div>
+			</div>
+			<div className="text-center text-zinc-600 text-sm py-5">
+				© 2026 AprilTwenty. Built with Next.js & TailwindCSS.
 			</div>
     	</div>
   	);
