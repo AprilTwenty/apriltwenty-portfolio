@@ -146,7 +146,7 @@ export default function Home() {
 
 				</div>
 			</div>
-			<div className="w-auto border-5 border-white/10 rounded-2xl p-10 flex flex-col lg:flex-row gap-10">
+			<div className="w-auto border-4 border-white/10 rounded-2xl p-10 flex flex-col lg:flex-row gap-10">
 				<div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
 					{
 						Object.entries(aboutMe).map(([key, value]) => (
@@ -374,7 +374,7 @@ export default function Home() {
 				</div>
 			</div>
 			<div className="text-center text-zinc-600 text-sm py-5">
-				© 2026 AprilTwenty. Built with Next.js & TailwindCSS.
+				© {new Date().getFullYear()} AprilTwenty. Built with Next.js & TailwindCSS.
 			</div>
     	</div>
   	);
