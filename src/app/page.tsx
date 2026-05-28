@@ -281,6 +281,7 @@ export default function Home() {
 									<a
 										href={project.github}
 										target="_blank"
+										rel="noopener noreferrer"
 										className="
 											px-4
 											py-2
@@ -296,6 +297,7 @@ export default function Home() {
 									<a
 										href={project.live}
 										target="_blank"
+										rel="noopener noreferrer"
 										className="
 											px-4
 											py-2
@@ -354,6 +356,7 @@ export default function Home() {
 					<a
 						href="https://github.com/AprilTwenty"
 						target="_blank"
+						rel="noopener noreferrer"
 						className="
 							px-5
 							py-3
