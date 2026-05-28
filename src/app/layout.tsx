@@ -14,7 +14,23 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "AprilTwenty Portfolio",
-  description: "Backend-focused full-stack developer portfolio built with Next.js and TailwindCSS.",
+  description:
+    "Backend-focused full-stack developer portfolio built with Next.js and TailwindCSS.",
+
+  openGraph: {
+    title: "AprilTwenty Portfolio",
+    description:
+      "Backend-focused full-stack developer portfolio built with Next.js and TailwindCSS.",
+    images: ["/preview.png"],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "AprilTwenty Portfolio",
+    description:
+      "Backend-focused full-stack developer portfolio built with Next.js and TailwindCSS.",
+    images: ["/preview.png"],
+  },
 };
 
 export default function RootLayout({
